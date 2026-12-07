@@ -1,6 +1,6 @@
 cryptography==50.0.2
 docker==7.2.0
-filelock==4.3.2
+filelock==4.3.3
 msgpack==1.2.4
 py3dns==4.0.2
 pymongo==4.20.2

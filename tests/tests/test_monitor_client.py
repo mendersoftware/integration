@@ -1030,7 +1030,7 @@ class TestMonitorClientEnterprise:
         while tries_left > 0:
             # Call FetchJwtToken to trigger the signal (string "JwtTokenStateChange")
             mender_device.run(
-                "dbus-send --system --dest=io.mender.AuthenticationManager /io/mender/AuthenticationManager io.mender.Authentication1.FetchJwtToken"
+                "dbus-send --system --dest=io.mender.AuthenticationManager --print-reply /io/mender/AuthenticationManager io.mender.Authentication1.FetchJwtToken"
             )
             mail, messages = get_and_parse_email(
                 monitor_commercial_setup_no_client, user_name
@@ -1071,7 +1071,7 @@ class TestMonitorClientEnterprise:
 
         # Call FetchJwtToken to trigger the signal
         mender_device.run(
-            "dbus-send --system --dest=io.mender.AuthenticationManager /io/mender/AuthenticationManager io.mender.Authentication1.FetchJwtToken"
+            "dbus-send --system --dest=io.mender.AuthenticationManager --print-reply /io/mender/AuthenticationManager io.mender.Authentication1.FetchJwtToken"
         )
 
         time.sleep(2 * wait_for_alert_interval_s)
